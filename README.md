@@ -22,48 +22,32 @@ Google スプレッドシートに紐づいたGASウェブアプリとして動�
 
 ## セットアップ
 
-### 1. Google スプレッドシートを作成
+### 1. テンプレートをコピー
 
-新しいスプレッドシートを作成します。
+[Genesis_Pipe_Public_v3](https://docs.google.com/spreadsheets/d/1o-85pbCjB0X0BO5J5ptophmczVlzNSunArhbJTcUy9w/copy) を自分の Google ドライブにコピーします。  
+プログラム（Apps Script）も一緒にコピーされます。
 
-### 2. GASプロジェクトを作成
+### 2. スクリプトプロパティを設定
 
-スプレッドシートのメニューから  
-`拡張機能` → `Apps Script` を開き、以下のファイルを作成します：
-
-| ファイル名 | 内容 |
-|---|---|
-| `Code.gs` | `Code.js` の内容を貼り付け |
-| `index.html` | `index.html` の内容を貼り付け |
-
-### 3. スクリプトプロパティを設定
-
-GASエディタの `プロジェクトの設定` → `スクリプトプロパティ` に以下を追加：
+コピーしたシートの `拡張機能` → `Apps Script` → `プロジェクトの設定` → `スクリプト プロパティ` に追加します。
 
 | キー | 値 |
 |---|---|
 | `GEMINI_API_KEY` | Google AI Studio で取得したAPIキー |
-| `FIREBASE_PROJECT_ID` | （任意）FirebaseプロジェクトID |
-| `FIREBASE_CLIENT_EMAIL` | （任意）サービスアカウントのメール |
-| `FIREBASE_PRIVATE_KEY` | （任意）サービスアカウントの秘密鍵 |
-| `FIRESTORE_UID` | （任意）FirestoreのユーザーID |
 
-### 4. ウェブアプリとしてデプロイ
+APIキーは、このリポジトリや `index.html` には書かないでください。
 
-GASエディタで `デプロイ` → `新しいデプロイ` →  
-種類: **ウェブアプリ**、アクセス: **自分のみ** または **全員** でデプロイ。
+### 3. ウェブアプリとしてデプロイ
 
-発行された URL（`/exec` で終わる）をコピーします。
+`デプロイ` → `新しいデプロイ` → 種類「ウェブアプリ」、次のユーザーとして実行「自分」、アクセスできるユーザー「全員」でデプロイします。  
+発行された URL（`/exec` で終わる）をコピーします。この URL を知っている人は記録を読めるため、他の人に教えないでください。
 
-### 5. index.html のURLを更新
+### 4. 画面につなぐ
 
-`index.html` の以下の行に、コピーしたURLを貼り付けます：
+[Genesis Pipe](https://ai-partner-sync.github.io/genesis-pipe-Public_V3/) を開き、最初に出る欄に URL を貼り付けます。  
+URL はお使いのブラウザの中にだけ保存されます。
 
-```javascript
-const WEB_APP_URL = "YOUR_GAS_WEBAPP_URL"; // ← ここに貼り付け
-```
-
-### 6. 時間トリガーを設定（任意）
+### 5. 時間トリガーを設定（任意）
 
 自動蒸留レポートを使う場合、GASのトリガーを設定します：
 
@@ -87,7 +71,7 @@ UIの ⚙️ボタン、またはスプレッドシートメニューの
 ## 技術スタック
 
 - Google Apps Script (GAS)
-- Gemini API (`gemini-2.5-flash-lite`)
+- Gemini API
 - Firebase Firestore（任意）
 - Vanilla JS / HTML / CSS（フレームワーク不使用）
 
